@@ -53,9 +53,7 @@ Production smoke checks:
 ## Deployment Rules
 
 - Commit only reviewed, validated changes.
-- Push `cursor/self-hosted-mousewatcher`.
-- Push `HEAD:main` for website/API changes so Netlify deploys production.
-- Sync VPS to the pushed commit for worker changes.
-- Trigger Netlify deploy for website/API changes.
+- Ship through a pull request. Merging to `main` deploys the website, on Craig's word only.
+- For worker changes, move the server to the merged `main` commit, on Craig's word only. Follow "Deploy and verify" in `TROUBLESHOOTING.md`, every step. Never deploy the old `cursor/self-hosted-mousewatcher` branch.
 - Smoke-test production after deploy.
 - Pause the VPS timer before validating risky alert-state changes; re-enable it only after a quiet/manual poll or deliberate baseline.

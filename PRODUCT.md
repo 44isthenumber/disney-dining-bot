@@ -1,6 +1,6 @@
 # Magic Table Finder — Product and ops brief
 
-> Agent law is `AGENTS.md`. This file is product/ops detail only. Models are `grok-4.7` or `composer-2.5` only.
+> Agent law is `AGENTS.md`. This file is product/ops detail only.
 
 ## What This Project Does
 Self-hosted MouseWatcher-style service for Walt Disney World dining. A web UI at **magictablefinder.com** lets each user manage their own watch list; a VPS worker polls Disney and sends SMS alerts to the user who created the watch.
@@ -128,7 +128,7 @@ through Disney's Scheduled Activity system on the same origin (verified live
 ## Running Manually
 
 ```bash
-cd ~/CursorProjects/disney-dining-bot
+cd ~/"Goose Workspace/CursorProjects/disney-dining-bot"
 
 # Local syntax/tests:
 node --check netlify/functions/api.js
@@ -230,16 +230,12 @@ Alert copy should list only newly opened slots. Do not group a new slot back int
 ## Deployment
 
 ```bash
-# Deploy frontend + Netlify function. main triggers Netlify:
-git add <files>
-git commit -m "..."
-git push origin cursor/self-hosted-mousewatcher
-git push origin HEAD:main
-
-# VPS worker sync after worker-code changes:
-ssh -i "$HOME/.ssh/disney_dining_vps" root@107.170.35.91 \
-  'cd /opt/disney-dining-bot && git pull --ff-only origin cursor/self-hosted-mousewatcher && systemctl is-active disney-dining-bot.timer'
+# Website and API: merge the pull request. main triggers Netlify.
 ```
+
+**Server (worker code).** Follow "Deploy and verify" in `TROUBLESHOOTING.md`, every step. It pauses the timer, waits for a running poll, checks `.env` overrides, compiles, and watches one poll. Don't shortcut it.
+
+The server has run a detached commit from `main` since 2026-11-12 (`79b6712` when checked on 2026-12-29). `cursor/self-hosted-mousewatcher` is retired: it stopped in August and is not what the server runs.
 
 For alert-semantic changes, pause the timer before risky validation, seed/baseline carefully, then re-enable:
 
@@ -285,9 +281,8 @@ For end-to-end diagnostic patterns, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 
 When multiple agents are available:
 
-- Owner: Cursor. Implements, reviews, commits, deploys, production safety.
-- Builder: `grok-4.7-low` or `grok-4.7-medium` in Cursor.
-- Strategy and verification: `grok-4.7-high` or `grok-4.7-xhigh`. Mechanical work: `composer-2.5`.
+- Owner: Goose. See `AGENTS.md`.
+- Review: a fresh reviewer that did not write the change.
 - QA/ops checks: smoke tests, VPS timer state, bot health, Twilio usage, no leftover fake watches.
 
 For meaningful changes:

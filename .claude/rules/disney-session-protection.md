@@ -1,11 +1,6 @@
----
-description: Protect the VPS Disney session and alert availability. Never trade this for Cloud convenience.
-alwaysApply: true
----
-
 # Disney session protection
 
-The headed VPS Playwright profile is the only living Disney login. Protect authentication and availability over every other goal, including Cursor Cloud.
+The headed VPS Playwright profile is the only living Disney login. Protect authentication and availability over every other goal, including convenience.
 
 ## Locked production path
 
@@ -21,10 +16,11 @@ The headed VPS Playwright profile is the only living Disney login. Protect authe
 
 - Set `DISNEY_HEADLESS=true` or use `--headless=new`.
 - Replay `_abck` / cookie env vars as a substitute for the live profile.
-- Put Disney email, password, profile, or Gist write tokens in Cursor Cloud secrets.
-- Run `disney_bot.py`, `seed_disney_session.py`, or `playwright install` in Cloud Agents.
-- SSH to the VPS or reseed from Cloud.
+- Put the Disney email, password or profile anywhere but the server's `.env`.
+- Add new Disney, Twilio, Signal or Gist secrets to a cloud agent or CI. The site's existing Netlify variables and the current `poll.yml` secrets stay as they are.
+- Run `disney_bot.py`, `seed_disney_session.py`, or `playwright install` anywhere but the server.
+- Reseed, restart or change the server without Craig's go-ahead.
 - Clear `open_slots.json` or `seen_slots.json` because auth failed.
 - Treat one refresh 403 or one failed recovery as a session-dead alert.
 
-Cloud may change UI, Netlify functions, unit tests, and docs. It may not touch the living session.
+Work on the UI, Netlify functions, unit tests and docs never needs the living session. Leave it alone.
