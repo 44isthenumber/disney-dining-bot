@@ -231,13 +231,11 @@ Alert copy should list only newly opened slots. Do not group a new slot back int
 
 ```bash
 # Website and API: merge the pull request. main triggers Netlify.
-
-# VPS worker sync after worker-code changes:
-ssh -i "$HOME/.ssh/disney_dining_vps" root@107.170.35.91 \
-  'cd /opt/disney-dining-bot && git fetch origin main && git checkout --detach origin/main && systemctl is-active disney-dining-bot.timer'
 ```
 
-The server moved to `main` on 2026-11-12 and sits on a detached commit. Do not deploy `cursor/self-hosted-mousewatcher`; it stopped in August and would roll the worker back. See `TROUBLESHOOTING.md` for a full worked deploy.
+**Server (worker code).** Follow "Deploy and verify" in `TROUBLESHOOTING.md`, every step. It pauses the timer, waits for a running poll, checks `.env` overrides, compiles, and watches one poll. Don't shortcut it.
+
+The server has run a detached commit from `main` since 2026-11-12 (`79b6712` when checked on 2026-12-29). `cursor/self-hosted-mousewatcher` is retired: it stopped in August and is not what the server runs.
 
 For alert-semantic changes, pause the timer before risky validation, seed/baseline carefully, then re-enable:
 

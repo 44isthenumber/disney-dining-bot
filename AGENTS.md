@@ -10,7 +10,7 @@ Craig and Jessica get owner-scoped alerts on **new** matching Walt Disney World 
 
 ## Protect the Disney session above everything else
 
-The browser profile on the server is the only living Disney login. **Read `.claude/rules/disney-session-protection.md` before any work on the worker, the server or login.** Claude loads it on its own; other models must open it.
+The browser profile on the server is the only living Disney login. **Read `.claude/rules/disney-session-protection.md` before any work on the worker, the server or login.** Claude Code loads it on its own; anything else must open it.
 
 ## Non-negotiables
 
@@ -22,7 +22,9 @@ The browser profile on the server is the only living Disney login. **Read `.clau
 6. **No real texts** from a test. Leave no fake watches behind.
 7. **Never print or commit secrets,** phone numbers, tokens or `.env` contents.
 
-Auth, Stripe, Twilio, the server, the Gist, the Disney session and destructive git always need Craig's explicit go-ahead first.
+Auth, Stripe, Twilio, Netlify settings and variables, the server, the Gist, the Disney session and destructive git always need Craig's explicit go-ahead first.
+
+Public copy is locked in `CONSUMER-EPIC.md` (US-4.2) and checked by `tests/test_landing_contract.py`.
 
 ## How work ships
 
@@ -31,7 +33,7 @@ Auth, Stripe, Twilio, the server, the Gist, the Disney session and destructive g
 3. Run the checks below.
 4. For anything beyond a typo or single-file fix, have a fresh reviewer that did not write the code try to refute it. Give it the diff and the claim, not your reasoning.
 5. Open a pull request and stop. Craig merges or tells you to.
-6. After a website merge, smoke-test the live site. For worker changes, follow "Deployment" in `PRODUCT.md`.
+6. After a website merge, smoke-test the live site. For worker changes, follow "Deploy and verify" in `TROUBLESHOOTING.md`, every step.
 
 ## Checks
 
@@ -67,6 +69,5 @@ node --check netlify/functions/api.js
 |---|---|
 | Product and ops brief | `PRODUCT.md` |
 | Consumer epic and user stories | `CONSUMER-EPIC.md` |
-| Public copy rules, signed by Craig | `voice.md` |
 | Server setup | `VPS_DEPLOYMENT.md` |
 | Troubleshooting | `TROUBLESHOOTING.md` |

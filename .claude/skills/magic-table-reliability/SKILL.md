@@ -54,6 +54,6 @@ Production smoke checks:
 
 - Commit only reviewed, validated changes.
 - Ship through a pull request. Merging to `main` deploys the website, on Craig's word only.
-- For worker changes, move the server to the merged `main` commit, on Craig's word only. Steps are in `PRODUCT.md`. Never deploy the old `cursor/self-hosted-mousewatcher` branch.
+- For worker changes, move the server to the merged `main` commit, on Craig's word only. Follow "Deploy and verify" in `TROUBLESHOOTING.md`, every step. Never deploy the old `cursor/self-hosted-mousewatcher` branch.
 - Smoke-test production after deploy.
 - Pause the VPS timer before validating risky alert-state changes; re-enable it only after a quiet/manual poll or deliberate baseline.
